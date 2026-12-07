@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEURO+ | 생각에 초점을 맞추다</title>
+<meta name="description" content="근거 기반 인지 강화 아카이브. 현실적인 IQ 효과, 뉴럴링크 현황, BCI 임상 코디네이션.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" rel="stylesheet">
+<style>
+/* Palette: Coolors "Luxury" — Graphite #363636 · Jet Black #242F40 · Golden Bronze #CCA43B · Alabaster #E5E5E5 · White #FFFFFF */
+:root{
+  --ink:#0E131B;          /* deep shade of Jet Black */
+  --jet:#242F40;          /* Jet Black */
+  --jet-d:#18202C;
+  --graphite:#363636;     /* Graphite */
+  --gold:#CCA43B;         /* Golden Bronze */
+  --gold-s:rgba(204,164,59,.12);
+  --ala:#E5E5E5;          /* Alabaster */
+  --white:#FFFFFF;
+  --mute:rgba(229,229,229,.8);
+  --mute2:rgba(229,229,229,.62);
+  --line:rgba(229,229,229,.1);
+  --serif:'Noto Serif KR',serif;
+  --latin:'Cormorant Garamond',serif;
+  --lb:9vh;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Pretendard',system-ui,sans-serif;font-weight:400;word-break:keep-all;overflow-wrap:break-word;letter-spacing:-.005em;text-rendering:optimizeLegibility;background:var(--ink);color:var(--ala);line-height:1.75;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+b,strong{font-weight:600}
+.wrap{max-width:1160px;margin:0 auto;padding:0 28px}
+.gold{color:var(--gold)}
+.latin{font-family:var(--latin);font-style:italic;font-weight:400}
+
+/* ---------- cinematic overlays ---------- */
+.lb{position:fixed;left:0;right:0;height:var(--lb);background:#05070A;z-index:90;pointer-events:none}
+.lb.t{top:0}.lb.b{bottom:0}
+.grain{position:fixed;inset:-50%;z-index:80;pointer-events:none;opacity:.03;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation:grain 1s steps(6) infinite}
+@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-3%)}60%{transform:translate(-2%,-1%)}80%{transform:translate(3%,3%)}100%{transform:translate(0,0)}}
+.vignette{position:fixed;inset:0;z-index:79;pointer-events:none;background:radial-gradient(ellipse at center,transparent 60%,rgba(5,7,10,.4) 100%)}
+
+/* ---------- nav ---------- */
+nav{position:fixed;top:var(--lb);left:0;right:0;z-index:70;transition:background .4s}
+nav.solid{background:rgba(14,19,27,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{font-family:var(--latin);font-size:22px;letter-spacing:.28em;font-weight:500;color:var(--white)}
+.logo span{color:var(--gold)}
+nav ul{display:flex;gap:28px;list-style:none;font-size:14px;letter-spacing:.02em;color:var(--mute)}
+nav ul a{transition:color .3s}
+nav ul a:hover{color:var(--gold)}
+
+.btn{display:inline-block;padding:15px 30px;border:1px solid var(--gold);color:var(--gold);font-size:13px;letter-spacing:.08em;font-weight:500;background:transparent;cursor:pointer;transition:.35s;font-family:'Pretendard'}
+.btn:hover{background:var(--gold);color:var(--ink)}
+.btn-p{background:var(--gold);color:var(--ink)}
+.btn-p:hover{background:transparent;color:var(--gold)}
+.btn-s{padding:9px 18px;font-size:11.5px}
+
+/* ---------- HERO (rack focus) ---------- */
+.hero{position:relative;height:100vh;min-height:680px;overflow:hidden;background:radial-gradient(ellipse at 70% 30%,#1c2533 0%,var(--ink) 65%)}
+#bokeh{position:absolute;inset:0;width:100%;height:100%}
+.far{position:absolute;inset:0;pointer-events:none;transition:filter 2.2s cubic-bezier(.65,0,.2,1),opacity 2.2s}
+.far span{position:absolute;font-family:var(--serif);font-weight:300;color:var(--ala);white-space:nowrap;line-height:1}
+.far span i{display:block;font-family:var(--latin);font-size:.22em;letter-spacing:.3em;color:var(--gold);margin-top:.4em;font-style:normal}
+.near{position:relative;z-index:3;height:100%;display:flex;flex-direction:column;justify-content:center;padding:calc(var(--lb) + 70px) 0 calc(var(--lb) + 80px);transition:filter 2.2s cubic-bezier(.65,0,.2,1),opacity 2.2s}
+.hero .eyebrow{margin-bottom:34px}
+.focus-box{position:relative;display:inline-block;padding:26px 34px;margin-left:-34px}
+.focus-box .fc{display:block;margin:0;position:absolute;width:22px;height:22px;border-color:var(--gold);border-style:solid;opacity:0;transition:all 1.6s cubic-bezier(.65,0,.2,1) .9s}
+.focus-box .fc.tl{top:-40px;left:-60px;border-width:1px 0 0 1px}.focus-box .fc.tr{top:-40px;right:-60px;border-width:1px 1px 0 0}
+.focus-box .fc.bl{bottom:-40px;left:-60px;border-width:0 0 1px 1px}.focus-box .fc.br{bottom:-40px;right:-60px;border-width:0 1px 1px 0}
+.hero h1{font-family:var(--serif);font-weight:300;font-size:clamp(42px,6.6vw,96px);line-height:1.12;letter-spacing:-.03em;color:var(--white)}
+.hero h1 em{font-style:normal;color:var(--gold)}
+.hero .sub{margin-top:28px;max-width:580px;font-size:18.5px;color:var(--ala)}
+.hero .cta{display:flex;gap:14px;margin-top:36px;flex-wrap:wrap}
+.hud{position:absolute;left:0;right:0;bottom:calc(var(--lb) + 28px);z-index:4;font-family:var(--latin);font-size:14px;letter-spacing:.22em;color:var(--mute);text-transform:uppercase}
+.hud .wrap{display:flex;justify-content:space-between;align-items:flex-end}
+.hud .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#7a7a7a;margin-right:10px;vertical-align:middle;transition:background .6s}
+.hud b{color:var(--ala);font-weight:500}
+.hud .scroll{display:flex;flex-direction:column;align-items:center;gap:10px}
+.hud .scroll i{width:1px;height:44px;background:linear-gradient(var(--gold),transparent);animation:drip 2.4s infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+/* states */
+.hero:not(.focused) .near{filter:blur(16px);opacity:.35}
+.hero:not(.focused) .far{filter:blur(0);opacity:.55}
+.hero.focused .near{filter:blur(0);opacity:1}
+.hero.focused .far{filter:blur(9px);opacity:.22}
+.hero.focused .focus-box .fc{display:block;margin:0;opacity:.9}
+.hero.focused .focus-box .fc.tl{top:0;left:0}.hero.focused .focus-box .fc.tr{top:0;right:0}.hero.focused .focus-box .fc.bl{bottom:0;left:0}.hero.focused .focus-box .fc.br{bottom:0;right:0}
+.hero.focused .hud .dot{background:var(--gold)}
+
+/* ---------- INTERLUDE (scroll focus pull) ---------- */
+.interlude{position:relative;height:320vh;background:var(--ink)}
+.stage{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.noise span{position:absolute;font-family:var(--serif);font-weight:300;color:var(--ala);white-space:nowrap;will-change:filter,transform,opacity}
+.clear{position:relative;z-index:2;text-align:center;padding:0 24px}
+.clear p{font-family:var(--serif);font-weight:300;font-size:clamp(30px,5vw,68px);line-height:1.35;color:var(--white);letter-spacing:-.02em;will-change:filter,opacity}
+.clear p em{font-style:normal;color:var(--gold)}
+.frame{position:absolute;z-index:3;pointer-events:none;border:0}
+.frame .fc{display:block;margin:0;position:absolute;width:26px;height:26px;border-color:var(--gold);border-style:solid;opacity:.85}
+.frame .fc.tl{top:0;left:0;border-width:1px 0 0 1px}.frame .fc.tr{top:0;right:0;border-width:1px 1px 0 0}
+.frame .fc.bl{bottom:0;left:0;border-width:0 0 1px 1px}.frame .fc.br{bottom:0;right:0;border-width:0 1px 1px 0}
+.meter{position:absolute;bottom:calc(var(--lb) + 36px);left:50%;transform:translateX(-50%);width:min(420px,80vw);text-align:center;font-family:var(--latin);letter-spacing:.28em;font-size:13px;color:var(--mute)}
+.meter .track{height:1px;background:var(--line);margin-top:12px;position:relative}
+.meter .track i{position:absolute;left:0;top:0;height:1px;background:var(--gold);width:0}
+.meter b{color:var(--gold);font-weight:500}
+
+/* ---------- sections ---------- */
+section{padding:150px 0;position:relative}
+.alt{background:var(--jet-d)}
+.eyebrow{font-size:12.5px;letter-spacing:.3em;color:var(--gold);text-transform:uppercase;font-weight:500;display:flex;align-items:center;gap:16px}
+.eyebrow::before{content:"";width:36px;height:1px;background:var(--gold)}
+h2{font-family:var(--serif);font-weight:400;font-size:clamp(32px,4.6vw,58px);line-height:1.25;letter-spacing:-.025em;color:var(--white);margin:22px 0 22px}
+h2 em{font-style:normal;color:var(--gold)}
+.lead{color:var(--mute);max-width:680px;font-size:18px;line-height:1.8}
+.num{font-family:var(--latin);font-weight:500}
+.dof{will-change:filter,opacity}
+
+.panel{border:1px solid var(--line);background:rgba(36,47,64,.35);padding:34px}
+.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:70px}
+.mcard{padding:44px 36px;background:var(--ink)}
+.alt .mcard{background:var(--jet-d)}
+.mcard .n{font-family:var(--latin);font-size:42px;color:var(--gold);line-height:1}
+.mcard h3{font-family:var(--serif);font-weight:500;font-size:23px;margin:18px 0 10px;color:var(--white)}
+.mcard p{color:var(--mute);font-size:16px}
+
+/* tech map */
+.filters{display:flex;gap:28px;flex-wrap:wrap;margin:56px 0 34px;border-bottom:1px solid var(--line)}
+.chip{padding:0 0 14px;border:none;background:none;color:var(--mute);font:inherit;font-size:15px;letter-spacing:.06em;cursor:pointer;border-bottom:1px solid transparent;margin-bottom:-1px;transition:.3s}
+.chip.on,.chip:hover{color:var(--gold);border-color:var(--gold)}
+.tgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.tcard{padding:34px 30px;background:var(--ink);transition:background .4s}
+.tcard:hover{background:#121925}
+.tcard .lvl{display:flex;justify-content:space-between;font-size:12px;letter-spacing:.2em;color:var(--mute2);text-transform:uppercase;margin-bottom:22px}
+.tcard .lvl em{font-style:normal;font-family:var(--latin);font-size:18px;letter-spacing:.05em;color:var(--gold)}
+.tcard h3{font-family:var(--serif);font-weight:500;font-size:21px;color:var(--white);margin-bottom:8px}
+.tcard p{font-size:15px;line-height:1.7;color:var(--mute);margin-bottom:22px;min-height:104px}
+.mt{display:grid;grid-template-columns:70px 1fr 30px;align-items:center;gap:12px;font-size:13px;color:var(--mute);margin-top:9px}
+.mt .bar{height:1px;background:var(--graphite);position:relative}
+.mt .bar i{position:absolute;left:0;top:-1px;height:3px;background:var(--gold);width:0;transition:width 1.6s cubic-bezier(.2,.8,.2,1)}
+.mt span:last-child{font-family:var(--latin);font-size:15px;color:var(--ala);text-align:right}
+.hide{display:none}
+
+/* reality */
+.rchart{margin-top:64px;border:1px solid var(--line);padding:40px;background:rgba(14,19,27,.6)}
+.rlegend{display:flex;gap:28px;flex-wrap:wrap;font-size:14px;color:var(--mute);margin-bottom:30px}
+.rlegend i{display:inline-block;width:26px;height:8px;margin-right:8px;vertical-align:middle}
+.lg-g{background:var(--gold)}
+.lg-s{background:repeating-linear-gradient(45deg,rgba(204,164,59,.7) 0 2px,transparent 2px 6px);outline:1px solid rgba(204,164,59,.5)}
+.rrow{display:grid;grid-template-columns:230px 1fr 96px;gap:20px;align-items:center;padding:18px 0;border-top:1px solid var(--line)}
+.rrow:first-child{border-top:none}
+.rrow .nm b{display:block;font-weight:600;font-size:16.5px;color:var(--white)}
+.rrow .nm small{font-size:13.5px;color:var(--mute2)}
+.rtrack{position:relative;height:18px;border-left:1px solid var(--graphite);border-right:1px dashed rgba(229,229,229,.35)}
+.rtrack::before{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:var(--graphite)}
+.rtrack .fill{position:absolute;left:0;top:3px;bottom:3px;width:0;transition:width 1.6s cubic-bezier(.2,.8,.2,1)}
+.rtrack .fill.g{background:var(--gold)}
+.rtrack .fill.s{background:repeating-linear-gradient(45deg,rgba(204,164,59,.75) 0 2px,transparent 2px 6px);outline:1px solid rgba(204,164,59,.45)}
+.rtrack .rng{position:absolute;top:50%;height:1px;background:var(--white);transform:translateY(-50%)}
+.rtrack .rng::before,.rtrack .rng::after{content:"";position:absolute;top:-4px;width:1px;height:9px;background:var(--white)}
+.rtrack .rng::before{left:0}.rtrack .rng::after{right:0}
+.rtrack .zero{position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:13px;color:var(--mute);background:rgba(14,19,27,1);padding:0 8px}
+.rval{font-family:var(--latin);font-size:30px;text-align:right;color:var(--white);line-height:1}
+.rval small{display:block;font-family:'Pretendard';font-size:11.5px;color:var(--mute);letter-spacing:.1em;margin-top:4px}
+.rnote{grid-column:1/-1;font-size:14.5px;line-height:1.7;color:var(--mute);margin-top:-6px}
+.rnote a{color:var(--gold);border-bottom:1px solid rgba(204,164,59,.3)}
+.axis{display:grid;grid-template-columns:230px 1fr 96px;gap:20px;font-family:var(--latin);font-size:15px;color:var(--mute);margin-top:10px}
+.axis div{display:flex;justify-content:space-between}
+.verdict{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:28px}
+.verdict div{padding:34px;background:var(--jet-d)}
+.verdict b{display:block;font-family:var(--latin);font-weight:500;font-size:46px;color:var(--gold);line-height:1;margin-bottom:12px}
+.verdict span{font-size:15.5px;line-height:1.7;color:var(--mute)}
+
+/* ladder */
+.ladder{display:grid;grid-template-columns:repeat(5,1fr);margin-top:70px;border-top:1px solid var(--line)}
+.step{padding:34px 26px 0 0}
+.step .lv{font-family:var(--latin);font-size:56px;color:var(--gold);line-height:1}
+.step:nth-child(1) .lv{opacity:.35}.step:nth-child(2) .lv{opacity:.5}.step:nth-child(3) .lv{opacity:.65}.step:nth-child(4) .lv{opacity:.8}
+.step h4{font-weight:600;font-size:18px;margin:14px 0 8px;color:var(--white)}
+.step p{font-size:15px;line-height:1.7;color:var(--mute)}
+
+/* neuralink */
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:64px}
+.kpi{padding:34px 30px;background:var(--jet-d)}
+.kpi b{display:block;font-family:var(--latin);font-weight:500;font-size:52px;line-height:1;color:var(--white)}
+.kpi span{display:block;font-size:15.5px;font-weight:500;color:var(--gold);margin-top:14px;letter-spacing:.04em}
+.kpi small{display:block;font-size:14px;line-height:1.6;color:var(--mute);margin-top:6px}
+.nl-grid{display:grid;grid-template-columns:1.35fr 1fr;gap:24px;margin-top:24px}
+.panel h3{font-family:var(--serif);font-weight:500;font-size:21px;color:var(--white);margin-bottom:18px}
+.ptable{width:100%;border-collapse:collapse;font-size:15px}
+.ptable th{text-align:left;font-weight:500;color:var(--mute2);font-size:12px;letter-spacing:.2em;padding:0 10px 14px 0;border-bottom:1px solid var(--line)}
+.ptable td{padding:16px 10px 16px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.ptable td b{font-weight:600;color:var(--white)}
+.ptable td small{display:block;color:var(--mute);font-size:13.5px;line-height:1.6;margin-top:3px}
+.pill{display:inline-block;padding:4px 11px;font-size:12.5px;font-weight:500;letter-spacing:.06em;white-space:nowrap;border:1px solid}
+.p-go{color:var(--ink);background:var(--gold);border-color:var(--gold)}
+.p-rec{color:var(--gold);border-color:var(--gold)}
+.p-wait{color:var(--mute);border-color:var(--graphite);background:rgba(54,54,54,.4)}
+.spec{list-style:none;font-size:15px}
+.spec li{display:flex;justify-content:space-between;gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}
+.spec li span{color:var(--mute)}
+.spec li b{text-align:right;font-weight:400;color:var(--ala)}
+.mtl{display:flex;overflow-x:auto;margin-top:10px;padding-bottom:10px}
+.mtl div{flex:0 0 178px;padding:22px 18px 0 0;border-top:1px solid var(--graphite);position:relative;font-size:14.5px;line-height:1.6;color:var(--mute)}
+.mtl div::before{content:"";position:absolute;top:-4px;left:0;width:7px;height:7px;background:var(--gold);transform:rotate(45deg)}
+.mtl div.f::before{background:transparent;border:1px solid var(--gold)}
+.mtl time{display:block;font-family:var(--latin);font-size:18px;color:var(--white);margin-bottom:4px}
+.srcs{font-size:13.5px;color:var(--mute);margin-top:22px}
+.srcs a{color:var(--gold);margin-right:14px}
+
+.report-teaser{display:flex;align-items:center;justify-content:space-between;gap:30px;margin-top:24px;padding:40px;border:1px solid var(--gold);background:linear-gradient(120deg,rgba(204,164,59,.08),transparent 60%);transition:background .4s}
+.report-teaser:hover{background:linear-gradient(120deg,rgba(204,164,59,.16),transparent 70%)}
+.report-teaser h3{font-family:var(--serif);font-weight:500;font-size:28px;color:var(--white);margin:12px 0 6px}
+.report-teaser p{color:var(--mute);font-size:16px}
+@media(max-width:960px){.report-teaser{flex-direction:column;align-items:flex-start}}
+
+/* access */
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:64px}
+.flow div{padding:30px 26px;background:var(--ink)}
+.flow b{font-family:var(--latin);color:var(--gold);font-size:30px;font-weight:500;line-height:1}
+.flow h4{font-weight:600;font-size:17.5px;margin:14px 0 6px;color:var(--white)}
+.flow p{font-size:15px;line-height:1.7;color:var(--mute)}
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:24px}
+.tier{padding:40px 34px;border:1px solid var(--line);display:flex;flex-direction:column;background:rgba(36,47,64,.25)}
+.tier.hot{border-color:var(--gold);background:linear-gradient(180deg,rgba(204,164,59,.07),transparent 60%)}
+.tier .tt{font-family:var(--latin);font-size:14px;letter-spacing:.3em;color:var(--gold)}
+.tier h3{font-family:var(--serif);font-weight:500;font-size:24px;margin:10px 0 2px;color:var(--white)}
+.tier .pr{font-family:var(--serif);font-weight:300;font-size:26px;margin:14px 0 22px;color:var(--ala)}
+.tier ul{list-style:none;font-size:15.5px;color:var(--mute);flex:1;border-top:1px solid var(--line);padding-top:12px}
+.tier li{padding:8px 0 8px 20px;position:relative}
+.tier li::before{content:"";position:absolute;left:0;top:18px;width:8px;height:1px;background:var(--gold)}
+.tier .btn{margin-top:26px;text-align:center}
+.acc-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:24px}
+.acc-grid label{display:block;font-size:14px;font-weight:500;letter-spacing:.02em;color:var(--mute);margin-bottom:18px}
+.acc-grid select,.acc-grid input,.acc-grid textarea{width:100%;padding:13px 0;border:none;border-bottom:1px solid var(--graphite);background:transparent;color:var(--white);font:inherit;font-size:15px;letter-spacing:0;margin-top:4px;outline:none;transition:border-color .3s;border-radius:0}
+.acc-grid select option{background:var(--jet)}
+.acc-grid select:focus,.acc-grid input:focus,.acc-grid textarea:focus{border-color:var(--gold)}
+#elig-out{margin-top:8px;padding:22px;border-left:1px solid var(--gold);background:rgba(204,164,59,.05);font-size:15.5px;line-height:1.8;color:var(--mute);min-height:100px}
+#elig-out b{color:var(--white);font-weight:500}
+#elig-out .ok{color:var(--gold)}
+#elig-out .no{color:var(--ala)}
+.legal{margin-top:24px;padding:26px 30px;border:1px solid var(--line);font-size:14.5px;line-height:1.8;color:var(--mute)}
+.legal b{color:var(--gold);letter-spacing:.2em;font-size:12.5px;font-weight:500}
+.legal ul{margin:10px 0 0 18px}
+#intake-msg{font-size:13.5px;color:var(--gold);margin-top:12px;min-height:20px}
+
+/* news */
+.tl{margin-top:64px;display:grid}
+.ev{display:grid;grid-template-columns:170px 1fr;gap:30px;padding:30px 0;border-top:1px solid var(--line)}
+.ev time{font-family:var(--latin);font-size:22px;color:var(--gold)}
+.ev.warn time{color:var(--ala);opacity:.7}
+.ev h4{font-family:var(--serif);font-weight:500;font-size:21px;color:var(--white);margin-bottom:6px}
+.ev p{color:var(--mute);font-size:16px;line-height:1.75;max-width:760px}
+.ev a{font-size:14px;color:var(--gold);letter-spacing:.06em;display:inline-block;margin-top:8px}
+
+/* builder */
+.builder{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:64px}
+.q{margin-bottom:28px}
+.q label{display:block;font-weight:600;color:var(--white);margin-bottom:12px;font-size:16.5px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{padding:10px 17px;border:1px solid rgba(229,229,229,.22);font:inherit;font-size:15px;cursor:pointer;color:var(--mute);background:transparent;transition:.25s}
+.opt:hover{border-color:var(--ala);color:var(--ala)}
+.opt.on{border-color:var(--gold);color:var(--gold);background:var(--gold-s)}
+#result h3{font-family:var(--serif);font-weight:400;font-size:24px;color:var(--gold);margin-bottom:4px}
+#result .sub{color:var(--mute);font-size:15px;margin-bottom:22px}
+.ritem{display:flex;gap:18px;padding:16px 0;border-top:1px solid var(--line)}
+.ritem .ic{flex:none;width:46px;font-family:var(--latin);color:var(--gold);font-size:15px;letter-spacing:.1em;padding-top:2px}
+.ritem b{display:block;font-size:16px;color:var(--white);font-weight:500}
+.ritem span{font-size:15px;line-height:1.7;color:var(--mute)}
+.empty{color:var(--mute);font-size:15px;padding:60px 0;text-align:center;font-family:var(--serif);font-weight:300}
+
+/* ethics */
+.egrid{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:64px}
+.ecard{padding:40px 36px;background:var(--jet-d)}
+.ecard h3{font-family:var(--serif);font-weight:500;font-size:22px;color:var(--white);margin-bottom:6px}
+.ecard p{color:var(--mute);font-size:16px}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:22px;font-size:15px;line-height:1.7;color:var(--mute)}
+.vs b{display:block;font-size:12px;letter-spacing:.24em;margin-bottom:4px;font-weight:500}
+.pro b{color:var(--gold)}.con b{color:var(--ala)}
+
+/* join */
+.join{text-align:center;padding:200px 0}
+.join h2{font-size:clamp(34px,5vw,64px)}
+.join form{display:flex;max-width:520px;margin:44px auto 0;border-bottom:1px solid var(--gold)}
+.join input{flex:1;padding:16px 4px;border:none;background:transparent;color:var(--white);font:inherit;font-size:16px;outline:none}
+.join form .btn{border:none;padding:16px 8px}
+#msg{margin-top:16px;font-size:14px;color:var(--gold);min-height:20px}
+
+footer{padding:60px 0 calc(60px + 2vh);border-top:1px solid var(--line);color:var(--mute);font-size:14px;line-height:1.8}
+footer .wrap{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
+.disc{max-width:600px}
+
+@media(max-width:960px){
+  nav ul{display:none}
+  .cards3,.tgrid,.verdict,.kpis,.nl-grid,.flow,.tiers,.acc-grid,.builder,.egrid{grid-template-columns:1fr}
+  .ladder{grid-template-columns:1fr 1fr}
+  .rrow,.axis{grid-template-columns:1fr 80px}.rrow .rtrack{grid-column:1/-1;grid-row:2}.axis>span{display:none}
+  .ev{grid-template-columns:1fr;gap:6px}
+  section{padding:100px 0}
+  .tcard p{min-height:0}
+  .focus-box{margin-left:-16px;padding:18px 16px}
+  .hud{font-size:11px;letter-spacing:.16em}.hud .wrap>div:last-child{display:none}
+  .hero .cta .btn{padding:13px 22px}
+}
+@media (prefers-reduced-motion: reduce){
+  .grain{animation:none}
+  .far,.near,.focus-box .fc{display:block;margin:0;transition:none}
+}
+</style>
+</head>
+<body>
+
+<div class="lb t"></div><div class="lb b"></div>
+<div class="grain"></div><div class="vignette"></div>
+
+<nav id="nav">
+  <div class="wrap">
+    <a href="#" class="logo">NEURO<span>+</span></a>
+    <ul>
+      <li><a href="#manifesto">철학</a></li>
+      <li><a href="#spectrum">기술 지도</a></li>
+      <li><a href="#reality">현실 체크</a></li>
+      <li><a href="#neuralink">뉴럴링크</a></li>
+      <li><a href="#access">시술 브로킹</a></li>
+      <li><a href="report-neuralink-2026.html" style="color:var(--gold)">리포트</a></li>
+      <li><a href="#news">최신 동향</a></li>
+      <li><a href="#builder">나의 스택</a></li>
+    </ul>
+    <a href="#join" class="btn btn-s">SUBSCRIBE</a>
+  </div>
+</nav>
+
+<!-- HERO : rack focus from background thoughts to the headline -->
+<header class="hero" id="hero">
+  <canvas id="bokeh"></canvas>
+  <div class="far" id="far" aria-hidden="true">
+    <span style="left:6%;top:16%;font-size:9vw">기억<i>MEMORY</i></span>
+    <span style="right:5%;top:12%;font-size:6vw">집중<i>ATTENTION</i></span>
+    <span style="left:44%;top:56%;font-size:12vw;opacity:.7">학습<i>LEARNING</i></span>
+    <span style="right:10%;bottom:20%;font-size:5vw">직관<i>INTUITION</i></span>
+    <span style="left:12%;bottom:16%;font-size:6.5vw">언어<i>LANGUAGE</i></span>
+  </div>
+  <div class="near" id="near">
+    <div class="wrap">
+      <div class="eyebrow">Transhumanism · Cognitive Enhancement</div>
+      <div class="focus-box">
+        <i class="fc tl"></i><i class="fc tr"></i><i class="fc bl"></i><i class="fc br"></i>
+        <h1>흐릿한 생각에<br><em>초점</em>을 맞추다</h1>
+      </div>
+      <p class="sub">NEURO+는 기억, 집중, 학습 속도를 과학과 기술로 확장하는 방법을 탐구합니다. 과장 없이, 근거의 수준과 함께.</p>
+      <div class="cta">
+        <a href="#reality" class="btn btn-p">현실적인 효과 보기</a>
+        <a href="report-neuralink-2026.html" class="btn">리포트 No.1 읽기</a>
+      </div>
+    </div>
+  </div>
+  <div class="hud">
+    <div class="wrap">
+      <div><span class="dot"></span><span id="hud-state">Focusing</span> &nbsp;·&nbsp; f/1.4 &nbsp;·&nbsp; <b id="hud-dist">∞</b></div>
+      <div>Scene 01 &nbsp;/&nbsp; <b>Clarity</b></div>
+    </div>
+  </div>
+</header>
+
+<!-- INTERLUDE : scroll pulls focus out of noise -->
+<div class="interlude" id="interlude">
+  <div class="stage">
+    <div class="noise" id="noise" aria-hidden="true"></div>
+    <div class="frame" id="frame"><i class="fc tl"></i><i class="fc tr"></i><i class="fc bl"></i><i class="fc br"></i></div>
+    <div class="clear" id="clear">
+      <p id="l1">산만했던 마음이</p>
+      <p id="l2"><em>하나의 생각</em>으로 모일 때</p>
+    </div>
+    <div class="meter"><span>FOCUS</span> &nbsp;<b id="fval">0%</b><div class="track"><i id="fbar"></i></div></div>
+  </div>
+</div>
+
+<!-- MANIFESTO -->
+<section id="manifesto" class="alt">
+  <div class="wrap">
+    <div class="eyebrow">01 — Manifesto</div>
+    <h2 class="dof">인간은 완성품이 아니라<br><em>진행 중인 프로젝트</em>입니다</h2>
+    <p class="lead dof">트랜스휴머니즘은 과학기술로 인간의 신체적·정신적 한계를 넘어설 수 있고, 또 그래야 한다는 사상입니다. 그중 가장 본질적인 영역은 '생각하는 능력' 그 자체입니다.</p>
+    <div class="cards3">
+      <div class="mcard dof"><div class="n">i.</div><h3>근거 우선</h3><p>모든 기술에 근거 수준을 표시합니다. 유행보다 메타분석, 후기보다 무작위 대조시험을 믿습니다.</p></div>
+      <div class="mcard dof"><div class="n">ii.</div><h3>기초부터</h3><p>수면, 운동, 학습 습관은 가장 저평가된 인지 강화제입니다. 기초가 무너지면 어떤 기술도 효과가 없습니다.</p></div>
+      <div class="mcard dof"><div class="n">iii.</div><h3>인지적 자유</h3><p>자신의 뇌를 어떻게 다룰지는 개인의 권리입니다. 동시에 안전과 공정성에 대한 책임도 함께 이야기합니다.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- SPECTRUM -->
+<section id="spectrum">
+  <div class="wrap">
+    <div class="eyebrow">02 — Technology Map</div>
+    <h2 class="dof">인지 강화 <em>기술 지도</em></h2>
+    <p class="lead dof">각 기술을 근거 강도, 효과 크기, 접근성으로 평가했습니다. 일반인 대상 연구 기준의 편집 평가이며, 질환자 대상 결과와는 다를 수 있습니다.</p>
+    <div class="filters">
+      <button class="chip on" data-f="all">전체</button>
+      <button class="chip" data-f="life">생활습관</button>
+      <button class="chip" data-f="chem">화학적</button>
+      <button class="chip" data-f="stim">뇌자극</button>
+      <button class="chip" data-f="digital">디지털</button>
+      <button class="chip" data-f="bci">BCI·미래</button>
+    </div>
+    <div class="tgrid" id="tgrid"></div>
+  </div>
+</section>
+
+<!-- REALITY -->
+<section id="reality" class="alt">
+  <div class="wrap">
+    <div class="eyebrow">03 — Reality Check</div>
+    <h2 class="dof">현실적으로, <em>IQ는 몇 점</em> 오를까</h2>
+    <p class="lead dof">건강한 성인 대상 메타분석을 IQ 척도(평균 100, 표준편차 15)로 환산했습니다. 결론부터 말하면, 지금 존재하는 어떤 방법도 일반 지능을 5점 이상 확실히 올린다는 근거가 없습니다.</p>
+    <div class="rchart">
+      <div class="rlegend">
+        <span><i class="lg-g"></i>일반 지능(IQ) 직접 추정</span>
+        <span><i class="lg-s"></i>특정 과제 효과의 SMD×15 환산 (IQ 상승 아님, 참고용)</span>
+        <span>점선 끝 = +15점 (1 표준편차)</span>
+      </div>
+      <div id="rrows"></div>
+      <div class="axis"><span></span><div><span>0</span><span>+5</span><span>+10</span><span>+15</span></div><span></span></div>
+    </div>
+    <div class="verdict">
+      <div class="dof"><b>+3.4</b><span>교육 1년당 평균 IQ 상승. 지금까지 확인된 가장 큰 '일반 지능' 레버입니다.</span></div>
+      <div class="dof"><b>0</b><span>두뇌 훈련과 작업기억 훈련이 유동지능에 미치는 효과. 훈련한 과제만 잘하게 됩니다.</span></div>
+      <div class="dof"><b>11.32<small style="font-size:18px"> bps</small></b><span>현재의 BCI는 지능이 아니라 뇌→기계 출력 속도를 높입니다. 뉴럴링크 커서 제어 최고 기록.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- LADDER -->
+<section id="ladder">
+  <div class="wrap">
+    <div class="eyebrow">04 — Enhancement Ladder</div>
+    <h2 class="dof">증강의 <em>다섯 단계</em></h2>
+    <p class="lead dof">외부 도구에서 뇌와 기계의 결합까지. 단계가 올라갈수록 효과의 잠재력과 위험, 윤리적 무게가 함께 커집니다.</p>
+    <div class="ladder">
+      <div class="step dof"><div class="lv">L1</div><h4>최적화</h4><p>수면, 운동, 영양, 명상. 뇌가 원래 성능을 내게 만드는 단계.</p></div>
+      <div class="step dof"><div class="lv">L2</div><h4>외부 두뇌</h4><p>AI 어시스턴트, 간격 반복, 세컨드 브레인.</p></div>
+      <div class="step dof"><div class="lv">L3</div><h4>화학적 조정</h4><p>카페인부터 처방 각성제까지. 신경전달물질 수준의 개입.</p></div>
+      <div class="step dof"><div class="lv">L4</div><h4>신경 조절</h4><p>tDCS, TMS, 뉴로피드백. 전기·자기장으로 뇌 활동을 조절.</p></div>
+      <div class="step dof"><div class="lv">L5</div><h4>융합</h4><p>이식형 BCI, 유전자 편집. 인간과 기계의 경계가 흐려지는 단계.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- NEURALINK -->
+<section id="neuralink" class="alt">
+  <div class="wrap">
+    <div class="eyebrow">05 — Neuralink Tracker · 2026.12</div>
+    <h2 class="dof">뉴럴링크, 지금 <em>어디까지</em> 왔나</h2>
+    <p class="lead dof">2024년 1월 첫 인체 임상 이후 약 2년. 아직 어떤 국가에서도 판매 승인을 받지 않은 임상시험용 기기이며, 대상은 마비·언어장애 환자에 한정됩니다.</p>
+    <div class="kpis">
+      <div class="kpi dof"><b>30+</b><span>누적 이식 참가자</span><small>미국·캐나다·영국 초기 연구 (회사 발표, 2026.11)</small></div>
+      <div class="kpi dof"><b>6</b><span>등록된 이식 임상</span><small>4개국 7개 병원, 계획 이식 44건</small></div>
+      <div class="kpi dof"><b>11.32</b><span>커서 제어 bps 기록</span><small>참가자 1명 최고치, 중앙값 약 10</small></div>
+      <div class="kpi dof"><b>$650M</b><span>최근 투자 · 시리즈 E</span><small>2025.06, 투자 전 기업가치 약 $9B</small></div>
+    </div>
+    <div class="nl-grid">
+      <div class="panel">
+        <h3>제품 파이프라인</h3>
+        <table class="ptable">
+          <tr><th>PRODUCT</th><th>TARGET</th><th>STATUS</th></tr>
+          <tr><td><b>Telepathy</b><small>생각으로 커서·클릭·키보드·로봇팔 제어</small></td><td>사지마비 (ALS, 척수손상, 뇌간 뇌졸중)</td><td><span class="pill p-go">피벗 임상 승인</span><small>LINK 연구, ALS 대상, 2026.11 FDA</small></td></tr>
+          <tr><td><b>VOICE</b><small>생각을 텍스트·합성음성으로 출력</small></td><td>중증 언어장애 + 상지 장애</td><td><span class="pill p-rec">모집 중</span><small>댈러스, 6명 계획, 2025.05 혁신기기 지정</small></td></tr>
+          <tr><td><b>Blindsight</b><small>시각 피질 자극으로 시각 복원</small></td><td>시각 상실자</td><td><span class="pill p-wait">인체 이식 전</span><small>2024.09 혁신기기 지정, 등록 임상 없음</small></td></tr>
+          <tr><td><b>건강인 증강</b><small>인지·입출력 대역폭 확장</small></td><td>일반인</td><td><span class="pill p-wait">장기 목표</span><small>2030년 건강인 이식 목표로 보도됨</small></td></tr>
+        </table>
+      </div>
+      <div class="panel">
+        <h3>N1 임플란트</h3>
+        <ul class="spec">
+          <li><span>전극</span><b>1,000개 이상, 머리카락보다 가는 실</b></li>
+          <li><span>수술</span><b>R1 로봇이 운동피질에 삽입</b></li>
+          <li><span>입원</span><b>보통 수술 다음 날 퇴원</b></li>
+          <li><span>배터리</span><b>약 4시간, 두피 너머 무선 충전</b></li>
+          <li><span>외관</span><b>두개골 안에 매립, 외부 노출 없음</b></li>
+          <li><span>임상 기간</span><b>약 24개월 추적 관찰</b></li>
+          <li><span>참가 비용</span><b>무료, 교통·숙박 지원</b></li>
+          <li><span>규제</span><b>FDA 미승인 임상시험용</b></li>
+        </ul>
+      </div>
+    </div>
+    <div class="panel" style="margin-top:24px">
+      <h3>마일스톤</h3>
+      <div class="mtl">
+        <div><time>2024.01</time>미국 PRIME 연구 시작, 첫 인체 이식</div>
+        <div><time>2024.09</time>Blindsight FDA 혁신기기 지정</div>
+        <div><time>2024.11</time>캐나다 CAN-PRIME 시작</div>
+        <div><time>2025.05</time>언어 복원 혁신기기 지정, UAE-PRIME 시작</div>
+        <div><time>2025.06</time>시리즈 E $650M 유치</div>
+        <div><time>2025.07</time>영국 GB-PRIME 시작</div>
+        <div><time>2025.10</time>VOICE 언어 임상 시작</div>
+        <div><time>2026.10</time>5만 시간 뇌 데이터 사전학습, 11.32 bps</div>
+        <div><time>2026.11</time>LINK 피벗 임상 FDA 승인</div>
+        <div class="f"><time>2027—</time>Blindsight 첫 이식 예정 (미확정)</div>
+        <div class="f"><time>2030</time>건강인 이식 목표 (보도)</div>
+      </div>
+      <div class="srcs">Sources — <a href="https://neuralink.com/updates" target="_blank">Neuralink Updates</a><a href="https://neuralink.com/trials/device-control" target="_blank">Neuralink Trials</a><a href="https://www.neurapod.com/blog/neuralink-clinical-trials-6-studies-44-planned-implants" target="_blank">Neura Pod</a><a href="https://olympusservices.net/briefs/neuralink/" target="_blank">Olympus Brief</a><a href="https://drug-dev.com/neuralinks-blindsight-vision-implant-faces-questions-over-clinical-readiness-and-human-trials" target="_blank">Drug Dev</a></div>
+    </div>
+    <a href="report-neuralink-2026.html" class="report-teaser dof">
+      <div><div class="eyebrow">Report No.1 · Free</div><h3>숫자로 본 뉴럴링크의 2026년</h3><p>참가자, 성능 기록, 피벗 임상, 기업가치, 경쟁사, 2027년 체크포인트까지 한 번에 정리했습니다.</p></div>
+      <span class="btn btn-p">리포트 읽기 →</span>
+    </a>
+  </div>
+</section>
+
+<!-- ACCESS -->
+<section id="access">
+  <div class="wrap">
+    <div class="eyebrow">06 — NEURO+ Access</div>
+    <h2 class="dof">BCI 시술, <em>가장 빠른 길</em>을 안내합니다</h2>
+    <p class="lead dof">해외 BCI 임상 참여부터 향후 상용 시술까지. 적격성 확인, 의료 서류 준비, 통역과 현지 체류를 한국어로 지원하는 코디네이션 서비스입니다.</p>
+    <div class="flow">
+      <div class="dof"><b>01</b><h4>적격성 진단</h4><p>진단명, 나이, 보호자 여부로 맞는 임상을 찾습니다.</p></div>
+      <div class="dof"><b>02</b><h4>공식 등록 지원</h4><p>각 사 Patient Registry에 본인 명의로 등록하도록 돕습니다.</p></div>
+      <div class="dof"><b>03</b><h4>서류·통역</h4><p>의무기록 영문 번역, MRI 자료 정리, 연구팀 화상상담 통역.</p></div>
+      <div class="dof"><b>04</b><h4>현지 체류</h4><p>선별검사, 수술, 10일 회복 기간의 체류와 보호자 동행 준비.</p></div>
+    </div>
+    <div class="tiers">
+      <div class="tier dof"><div class="tt">BASIC</div><h3>임상 매칭</h3><div class="pr">무료</div><ul><li>온라인 적격성 자가진단</li><li>모집 중인 BCI 임상 목록과 기관 정보</li><li>공식 등록 절차 안내</li></ul><a href="#intake" class="btn">진단 시작</a></div>
+      <div class="tier hot dof"><div class="tt">CONCIERGE</div><h3>메디컬 코디네이션</h3><div class="pr">별도 견적</div><ul><li>의무기록·영상자료 영문 번역</li><li>연구팀 상담 전문 의료통역</li><li>출국·숙소·보호자 체류 준비</li><li>24개월 추적관찰 일정 관리</li></ul><a href="#intake" class="btn btn-p">상담 신청</a></div>
+      <div class="tier dof"><div class="tt">FUTURE</div><h3>미래 시술 대기자</h3><div class="pr">사전 등록</div><ul><li>Blindsight·상용 시술 개시 알림</li><li>국가별 승인 현황 리포트</li><li>건강인 대상 시술 공개 시 우선 안내</li></ul><a href="#intake" class="btn">대기자 등록</a></div>
+    </div>
+    <div class="acc-grid" id="intake">
+      <div class="panel">
+        <h3>적격성 자가진단</h3>
+        <label>진단명<select id="e-dx"><option value="">선택</option><option value="als">ALS (루게릭병)</option><option value="sci">척수 손상</option><option value="bss">뇌간 뇌졸중</option><option value="stroke">기타 뇌졸중</option><option value="speech">중증 언어장애 (PLS 등)</option><option value="blind">시각 상실</option><option value="healthy">해당 없음 (건강인, 증강 목적)</option></select></label>
+        <label>양손·양팔 사용<select id="e-hand"><option value="">선택</option><option value="none">거의 사용 불가</option><option value="some">부분적으로 가능</option><option value="full">정상</option></select></label>
+        <label>만 18세 이상이며 상시 보호자가 있음<select id="e-care"><option value="">선택</option><option value="y">예</option><option value="n">아니오</option></select></label>
+        <div id="elig-out">항목을 선택하면 결과가 표시됩니다.</div>
+      </div>
+      <div class="panel">
+        <h3>상담 신청</h3>
+        <form id="intake-form">
+          <label>이름 (환자 또는 보호자)<input name="name" required placeholder="홍길동"></label>
+          <label>연락처<input name="email" required type="email" placeholder="이메일"></label>
+          <label>관심 서비스<select name="service"><option>임상 매칭 (무료)</option><option>메디컬 코디네이션</option><option>미래 시술 대기자</option></select></label>
+          <label>상황 설명<textarea name="desc" rows="3" placeholder="진단 시기, 현재 상태, 궁금한 점"></textarea></label>
+          <button class="btn btn-p" style="width:100%">신청하기</button>
+          <div id="intake-msg"></div>
+        </form>
+      </div>
+    </div>
+    <div class="legal">
+      <b>DISCLOSURE</b>
+      <ul>
+        <li>NEURO+는 Neuralink 및 어떤 BCI 기업과도 제휴 관계가 아닌 독립 서비스입니다.</li>
+        <li>임상 참여 자격은 각 연구팀이 결정하며, 자리를 판매하거나 선정을 보장하지 않습니다. 뉴럴링크 임상은 참가비가 없고 교통·숙박이 지원됩니다.</li>
+        <li>의료기관·기업으로부터 환자 소개 수수료를 받지 않습니다. 유료 서비스는 번역·통역·체류 준비 등 비의료 서비스에 한합니다 (의료법 제27조 제3항 준수).</li>
+        <li>이식형 BCI는 뇌수술이며 출혈, 감염, 발작 등의 위험이 있습니다. 결정 전 반드시 주치의와 상의하세요.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- NEWS -->
+<section id="news" class="alt">
+  <div class="wrap">
+    <div class="eyebrow">07 — Frontier Log</div>
+    <h2 class="dof">최신 <em>동향</em></h2>
+    <p class="lead dof">2026년 하반기, 인지 강화 최전선에서 일어난 일들.</p>
+    <div class="tl">
+      <div class="ev dof"><time>2026.11.25</time><div><h4>뉴럴링크, 미국 최초 이식형 BCI 피벗 임상 승인</h4><p>FDA가 ALS로 인한 중증 마비 환자 대상 'LINK Pivotal Study'를 승인했습니다. 초기 연구에서 30명 이상이 이식받아 수천 시간의 실사용 데이터를 쌓았습니다.</p><a href="https://neuralink.com/updates/neuralink-receives-fda-approval-to-launch-link-pivotal-study" target="_blank">Neuralink →</a></div></div>
+      <div class="ev dof"><time>2026.11.19</time><div><h4>BCI 재활, 뇌졸중 후 '주의력' 개선 신호</h4><p>2021~2026년 RCT를 종합한 체계적 문헌고찰에서 BCI 기반 중재가 단기 주의력 개선을 보였으나, 전반적 인지 효과는 아직 불확실합니다.</p><a href="https://www.frontiersin.org/journals/neurology/articles/10.3389/fneur.2026.1919047/full" target="_blank">Frontiers in Neurology →</a></div></div>
+      <div class="ev warn dof"><time>2026.11.12</time><div><h4>싱크론, 2세대 스텐트로드 임상 일시 중단</h4><p>신호 전달 케이블(리드) 성능 문제로 등록을 자발적으로 중단했습니다. 회사는 기기 관련 안전 문제는 없다고 밝혔습니다.</p><a href="https://www.massdevice.com/synchron-halts-brain-computer-interface-trials-after-stentrode-device-fails-to-perform/" target="_blank">MassDevice →</a></div></div>
+      <div class="ev dof"><time>2026.09.10</time><div><h4>tDCS의 알츠하이머 효과, "아직 불확실"</h4><p>22개 RCT, 868명을 분석한 메타분석은 근거를 '매우 낮은 확실성'으로 평가했습니다.</p><a href="https://link.springer.com/article/10.1186/s12883-026-05330-5" target="_blank">BMC Neurology →</a></div></div>
+      <div class="ev dof"><time>2026.07.06</time><div><h4>비침습 '심부' 뇌자극으로 작업기억 향상</h4><p>소뇌 TMS와 선조체 시간간섭자극을 결합해 경도인지장애 환자의 작업기억 수행을 높였다는 연구가 발표됐습니다.</p><a href="https://jamanetwork.com/journals/jamanetworkopen/fullarticle/2851135" target="_blank">JAMA Network Open →</a></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- BUILDER -->
+<section id="builder">
+  <div class="wrap">
+    <div class="eyebrow">08 — Stack Builder</div>
+    <h2 class="dof">나의 인지 강화 <em>스택</em></h2>
+    <p class="lead dof">목표와 상황을 고르면 근거 수준이 높은 순서대로 시작점을 추천합니다. 처방약과 침습적 방법은 제외합니다.</p>
+    <div class="builder">
+      <div class="panel">
+        <div class="q"><label>가장 키우고 싶은 능력</label><div class="opts" data-q="goal"><button class="opt" data-v="focus">집중력</button><button class="opt" data-v="memory">기억력</button><button class="opt" data-v="learn">학습 속도</button><button class="opt" data-v="creative">창의성</button><button class="opt" data-v="mood">정신적 회복력</button></div></div>
+        <div class="q"><label>평소 수면 시간</label><div class="opts" data-q="sleep"><button class="opt" data-v="low">6시간 미만</button><button class="opt" data-v="mid">6~7시간</button><button class="opt" data-v="ok">7시간 이상</button></div></div>
+        <div class="q"><label>주당 운동 빈도</label><div class="opts" data-q="ex"><button class="opt" data-v="0">거의 안 함</button><button class="opt" data-v="1">1~2회</button><button class="opt" data-v="3">3회 이상</button></div></div>
+        <div class="q" style="margin-bottom:0"><label>실험 성향</label><div class="opts" data-q="risk"><button class="opt" data-v="safe">검증된 것만</button><button class="opt" data-v="mid">적당히 시도</button><button class="opt" data-v="explorer">얼리어답터</button></div></div>
+      </div>
+      <div class="panel" id="result"><div class="empty">질문에 답하면<br>추천 스택이 선명해집니다.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ETHICS -->
+<section id="ethics" class="alt">
+  <div class="wrap">
+    <div class="eyebrow">09 — Ethics</div>
+    <h2 class="dof">강화된 마음의 <em>질문들</em></h2>
+    <p class="lead dof">기술이 가능해지는 속도만큼 빠르게 답해야 할 질문들이 있습니다.</p>
+    <div class="egrid">
+      <div class="ecard dof"><h3>공정성</h3><p>시험과 경쟁에서 인지 강화는 정당한가?</p><div class="vs"><span class="pro"><b>FOR</b>안경, 과외, 커피도 이미 강화다.</span><span class="con"><b>AGAINST</b>강화의 압박이 모두에게 강요된다.</span></div></div>
+      <div class="ecard dof"><h3>불평등</h3><p>비싼 강화 기술은 격차를 키울까?</p><div class="vs"><span class="pro"><b>OPTIMISM</b>기술은 시간이 지나면 싸진다.</span><span class="con"><b>CONCERN</b>초기 격차가 세대를 넘어 고착된다.</span></div></div>
+      <div class="ecard dof"><h3>정체성</h3><p>강화된 나는 여전히 '나'인가?</p><div class="vs"><span class="pro"><b>CONTINUITY</b>교육도 뇌를 바꾼다. 본질은 같다.</span><span class="con"><b>RUPTURE</b>성격·감정 변화는 자아를 흔든다.</span></div></div>
+      <div class="ecard dof"><h3>신경 데이터 프라이버시</h3><p>뇌 신호는 누구의 것인가?</p><div class="vs"><span class="pro"><b>OPEN</b>데이터 공유가 연구를 가속한다.</span><span class="con"><b>PROTECT</b>생각은 마지막 사적 영역이다.</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- JOIN -->
+<section id="join" class="join">
+  <div class="wrap">
+    <div class="eyebrow" style="justify-content:center">Join the Network</div>
+    <h2 class="dof">다음 단계의 <em>인간</em>을<br>함께 탐구하세요</h2>
+    <p class="lead dof" style="margin:0 auto">매주 한 번, 인지 강화 연구와 BCI 소식을 근거 수준과 함께 보내드립니다.</p>
+    <form id="sub"><input type="email" name="email" placeholder="이메일 주소" required><button class="btn" type="submit">SUBSCRIBE →</button></form>
+    <div id="msg"></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div><div class="logo" style="margin-bottom:10px">NEURO<span>+</span></div>© 2026 NEURO+. Mind beyond biology.</div>
+    <p class="disc">본 사이트의 정보는 교육 목적이며 의학적 조언이 아닙니다. 약물, 보충제, 뇌자극 기기 사용 전에는 반드시 의료 전문가와 상담하세요. 처방약을 처방 없이 사용하는 것은 불법이며 위험할 수 있습니다.</p>
+  </div>
+</footer>
+
+<script>
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+
+/* ---------- Tech data ---------- */
+const TECH=[
+ {c:'life',name:'수면 최적화',lv:'L1',desc:'수면은 기억 응고화의 핵심. 수면 부족은 주의력과 작업기억을 가장 확실하게 떨어뜨리는 요인입니다.',ev:95,eff:85,acc:95},
+ {c:'life',name:'유산소 운동',lv:'L1',desc:'BDNF 증가와 해마 건강에 연관. 운동 직후 단기적인 실행기능 향상이 반복적으로 보고됩니다.',ev:88,eff:60,acc:90},
+ {c:'life',name:'명상·마음챙김',lv:'L1',desc:'주의 조절과 정서 회복력에 소~중등도 효과. 효과는 꾸준한 실천량에 비례하는 경향.',ev:70,eff:45,acc:95},
+ {c:'digital',name:'간격 반복 학습',lv:'L2',desc:'망각 곡선에 맞춰 복습. 장기 기억 유지에 가장 근거가 탄탄한 학습법 중 하나.',ev:92,eff:75,acc:95},
+ {c:'digital',name:'AI 외부 두뇌',lv:'L2',desc:'기억·검색·추론을 AI에 외주화. 생산성은 오르지만 의존에 따른 기술 약화 논쟁도 있습니다.',ev:50,eff:70,acc:90},
+ {c:'chem',name:'카페인 + L-테아닌',lv:'L3',desc:'카페인은 각성과 반응속도를 높이고, L-테아닌 병용 시 집중의 질이 좋아진다는 소규모 연구들이 있습니다.',ev:75,eff:40,acc:95},
+ {c:'chem',name:'크레아틴',lv:'L3',desc:'수면 부족 상태나 채식인에서 인지 개선 신호. 잘 먹고 잘 자는 젊은 성인에선 효과가 작습니다.',ev:55,eff:30,acc:90},
+ {c:'chem',name:'모다피닐 (처방)',lv:'L3',desc:'수면 부족 시 각성 유지에 효과적. 휴식 상태 성인에선 일부 과제에서만 작은 효과. 처방 필요.',ev:65,eff:35,acc:20},
+ {c:'stim',name:'tDCS',lv:'L4',desc:'약한 직류 전류로 피질 흥분성을 조절. 결과가 엇갈리며 2026 메타분석도 근거 확실성을 낮게 평가.',ev:35,eff:25,acc:55},
+ {c:'stim',name:'TMS · 시간간섭자극',lv:'L4',desc:'자기장으로 특정 뇌 영역을 자극. 우울증 치료로 승인되어 있으며, 작업기억 향상 연구가 활발합니다.',ev:55,eff:45,acc:15},
+ {c:'digital',name:'뉴로피드백',lv:'L4',desc:'뇌파를 실시간으로 보며 스스로 조절하는 훈련. 가짜 피드백 대조군과의 차이가 명확하지 않습니다.',ev:35,eff:30,acc:40},
+ {c:'bci',name:'이식형 BCI',lv:'L5',desc:'뉴럴링크, 싱크론, 패러드로믹스 등. 현재는 마비 환자의 소통 회복이 목표입니다.',ev:30,eff:90,acc:3},
+];
+const CAT={life:'Lifestyle',chem:'Chemical',stim:'Stimulation',digital:'Digital',bci:'BCI'};
+document.getElementById('tgrid').innerHTML=TECH.map(t=>`
+ <div class="tcard dof" data-c="${t.c}">
+  <div class="lvl"><span>${CAT[t.c]}</span><em>${t.lv}</em></div>
+  <h3>${t.name}</h3><p>${t.desc}</p>
+  <div class="mt"><span>근거 강도</span><div class="bar"><i data-w="${t.ev}"></i></div><span>${t.ev}</span></div>
+  <div class="mt"><span>효과 크기</span><div class="bar"><i data-w="${t.eff}"></i></div><span>${t.eff}</span></div>
+  <div class="mt"><span>접근성</span><div class="bar"><i data-w="${t.acc}"></i></div><span>${t.acc}</span></div>
+ </div>`).join('');
+document.querySelectorAll('.chip').forEach(ch=>ch.onclick=()=>{
+  document.querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));ch.classList.add('on');
+  const f=ch.dataset.f;document.querySelectorAll('.tcard').forEach(c=>c.classList.toggle('hide',f!=='all'&&c.dataset.c!==f));dof();
+});
+
+/* ---------- Reality chart ---------- */
+const REAL=[
+ {n:'교육 +1년',s:'준실험 142개 효과크기, 60만 명',v:3.4,lo:1,hi:5,t:'g',note:'설계와 출판편향 보정에 따라 1~5점. 전 생애에 걸쳐 유지되고 모든 인지 영역에서 나타남.',src:'Ritchie & Tucker-Drob 2018',u:'https://journals.sagepub.com/doi/full/10.1177/0956797618774253'},
+ {n:'배아 다유전자 선별',s:'배아 5개 중 최고 점수 선택',v:2.5,t:'g',note:'평균 예측 이득. 개인별 편차가 커서 실제 아이의 IQ는 넓게 분포함.',src:'Karavani et al., Cell 2019',u:'https://www.cell.com/cell/fulltext/S0092-8674%2819%2931210-3'},
+ {n:'장기 운동',s:'RCT 2,724개 우산 리뷰',v:6.3,t:'s',note:'전반적 인지 SMD 0.42. 아동·노인·ADHD 포함 혼합 집단이며, 성인은 효과가 더 작음.',src:'BJSM 2025',u:'https://bjsm.bmj.com/content/59/12/866'},
+ {n:'메틸페니데이트 (급성)',s:'건강한 성인, 24개 연구',v:3.2,t:'s',note:'전체 SMD 0.21. 회상(0.43), 지속 주의(0.42)에 국한. 남용·독성 위험. 처방약.',src:'Roberts et al. 2020',u:'https://www.sciencedirect.com/science/article/pii/S0924977X20302145'},
+ {n:'작업기억 훈련',s:'52개 비교 메타분석',v:2.7,t:'s',note:'작업기억 SMD 0.18. 유동지능 향상은 0, 즉 IQ로는 전이되지 않음.',src:'Psychon Bull Rev 2024',u:'https://link.springer.com/article/10.3758/s13423-024-02466-8'},
+ {n:'급성 운동 (1회)',s:'젊은 성인 베이지안 메타분석',v:2.0,t:'s',note:'g=0.13, 주로 반응속도 개선이며 정확도 변화는 없음.',src:'Commun Psychol 2024',u:'https://www.nature.com/articles/s44271-024-00124-2'},
+ {n:'모다피닐 (급성)',s:'수면 충분한 건강 성인, 14개 연구',v:1.8,t:'s',note:'전체 SMD 0.12. 기억 업데이팅(0.28)에서만 유의.',src:'Roberts et al. 2020',u:'https://www.sciencedirect.com/science/article/pii/S0924977X20302145'},
+ {n:'d-암페타민 (급성)',s:'건강 성인, 10개 연구',v:0,t:'s',note:'인지 향상 효과 없음.',src:'Roberts et al. 2020',u:'https://www.sciencedirect.com/science/article/pii/S0924977X20302145'},
+ {n:'이식형 BCI (현재)',s:'뉴럴링크 N1 등',v:0,t:'g',note:'지능 향상 목적이 아님. 마비 환자의 컴퓨터 제어·언어 출력 복원용.',src:'Neuralink',u:'https://neuralink.com/trials/device-control'}
+];
+document.getElementById('rrows').innerHTML=REAL.map(r=>`
+ <div class="rrow">
+  <div class="nm"><b>${r.n}</b><small>${r.s}</small></div>
+  <div class="rtrack">${r.v===0?'<span class="zero">효과 없음 / 해당 없음</span>':''}<span class="fill ${r.t}" data-w="${r.v/15*100}"></span>${r.lo?`<span class="rng" style="left:${r.lo/15*100}%;width:${(r.hi-r.lo)/15*100}%"></span>`:''}</div>
+  <div class="rval">+${r.v}<small>${r.t==='g'?'IQ POINTS':'CONVERTED'}</small></div>
+  <div class="rnote">${r.note} <a href="${r.u}" target="_blank">${r.src}</a></div>
+ </div>`).join('');
+
+/* bars animate in when visible */
+const bio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.querySelectorAll('[data-w]').forEach(b=>b.style.width=b.dataset.w+'%');bio.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.tcard,.rchart').forEach(el=>bio.observe(el));
+
+/* ---------- Eligibility ---------- */
+function elig(){
+  const dx=document.getElementById('e-dx').value,h=document.getElementById('e-hand').value,c=document.getElementById('e-care').value,o=document.getElementById('elig-out');
+  if(!dx){o.innerHTML='항목을 선택하면 결과가 표시됩니다.';return}
+  if(dx==='healthy'){o.innerHTML='<b class="no">현재 건강인 대상 이식 임상은 없습니다.</b><br>뉴럴링크는 2030년경 건강인 이식을 목표로 하는 것으로 보도되었습니다. <b>미래 시술 대기자</b>로 등록하면 진행 상황을 알려드립니다.';return}
+  if(dx==='blind'){o.innerHTML='<b class="no">Blindsight는 아직 등록된 인체 임상이 없습니다.</b><br>2024.09 FDA 혁신기기 지정 상태입니다. <b>미래 시술 대기자</b> 등록을 권장합니다.';return}
+  if(c==='n'){o.innerHTML='<b class="no">현재 뉴럴링크 임상은 만 18세 이상과 상시 보호자를 요구합니다.</b>';return}
+  const m=[],handOk=h==='none';
+  if(['als','sci','bss'].includes(dx)&&handOk)m.push('<b>Telepathy 초기 연구 (PRIME 계열)</b> — 미국·캐나다·영국·UAE');
+  if(dx==='als'&&handOk)m.push('<b>LINK 피벗 임상</b> — 미국, ALS 성인 대상');
+  if(['als','sci','stroke','bss','speech'].includes(dx)&&h!=='full')m.push('<b>VOICE 언어 복원</b> — 미국 댈러스, 중증 언어장애와 상지 장애 동반 시');
+  if(dx==='stroke'&&handOk)m.push('<b>PRIME2</b> — 미국 마이애미, 만성 허혈성 뇌졸중 포함 초기 연구');
+  o.innerHTML=m.length?'<b class="ok">검토 가능한 임상이 있습니다.</b><br>'+m.join('<br>')+'<br><small>최종 자격은 연구팀의 선별검사(MRI 등)로 결정됩니다.</small>':'<b class="no">현재 조건에 맞는 모집 중 임상이 없습니다.</b><br>뉴럴링크 임상은 양손·양팔 사용이 거의 불가능한 경우를 대상으로 합니다.';
+}
+['e-dx','e-hand','e-care'].forEach(i=>document.getElementById(i).onchange=elig);
+const FORM='https://docs.google.com/forms/d/e/1FAIpQLSe-QmXuJtL6jZC4PHdimGYY_B-xLTwgtfBZsLiBBbbe9lxMdg/formResponse';
+function sendForm(fields){const b=new URLSearchParams();for(const[k,v]of Object.entries(fields))b.append(k,v||'');return fetch(FORM,{method:'POST',mode:'no-cors',body:b})}
+document.getElementById('intake-form').onsubmit=async e=>{e.preventDefault();const f=e.target,m=document.getElementById('intake-msg');m.textContent='전송 중…';
+  const dx=['e-dx','e-hand','e-care'].map(i=>{const s=document.getElementById(i);return s.value?s.options[s.selectedIndex].text:''}).filter(Boolean).join(' / ');
+  try{await sendForm({'entry.703500680':'상담 신청','entry.790786339':f.email.value,'entry.1197600421':f.name.value,'entry.1824029811':f.service.value,'entry.330780853':f.desc.value,'entry.749744582':dx?dx+' → '+document.getElementById('elig-out').innerText.split('\n')[0]:''});
+    m.textContent='접수되었습니다. 영업일 기준 2일 이내에 연락드리겠습니다.';f.reset()}catch(err){m.textContent='전송에 실패했어요. 잠시 후 다시 시도해 주세요.'}};
+
+/* ---------- Stack builder ---------- */
+const ans={};
+document.querySelectorAll('.opts').forEach(g=>g.querySelectorAll('.opt').forEach(o=>o.onclick=()=>{
+  g.querySelectorAll('.opt').forEach(x=>x.classList.remove('on'));o.classList.add('on');ans[g.dataset.q]=o.dataset.v;render();
+}));
+const GOAL={
+ focus:{t:'딥 포커스 스택',items:[['I','카페인 + L-테아닌','오전에 커피 한 잔과 함께. 오후 2시 이후 카페인은 수면을 해칩니다.'],['II','90분 집중 블록','알림을 끄고 한 가지 과제만. 블록 사이 10분 휴식.'],['III','10분 주의 훈련 명상','호흡에 주의를 두고, 흩어지면 되돌리기를 반복.']]},
+ memory:{t:'메모리 아키텍트 스택',items:[['I','간격 반복 (Anki)','하루 20분. 새 카드보다 복습을 우선하세요.'],['II','인출 연습','다시 읽기 대신 책을 덮고 떠올려 쓰기.'],['III','학습 후 수면','배운 날 밤의 수면이 기억 응고화를 결정합니다.']]},
+ learn:{t:'가속 학습 스택',items:[['I','간격 반복 + 인터리빙','여러 주제를 섞어 연습하면 전이가 좋아집니다.'],['II','AI 튜터 활용','설명을 듣기보다 AI에게 퀴즈를 내달라고 하세요.'],['III','즉각적 피드백 루프','틀린 문제를 바로 확인하고 다시 풀기.']]},
+ creative:{t:'다이버전트 스택',items:[['I','산책 아이디어 세션','걷기는 발산적 사고를 높인다는 실험 결과가 있습니다.'],['II','잠복기 활용','막히면 다른 일을 하다 돌아오기. 수면도 도움.'],['III','AI 브레인스토밍','양을 뽑는 건 AI에게, 선택과 조합은 직접.']]},
+ mood:{t:'레질리언스 스택',items:[['I','마음챙김 명상','하루 10~20분, 8주 이상 꾸준히.'],['II','고강도 인터벌 운동','기분과 스트레스 회복에 빠르게 작용합니다.'],['III','사회적 연결','고립은 인지 저하의 위험 요인입니다.']]}
+};
+function render(){
+  const r=document.getElementById('result');
+  if(!ans.goal){r.innerHTML='<div class="empty">먼저 키우고 싶은 능력을 골라주세요.</div>';return}
+  const g=GOAL[ans.goal];let items=[];
+  if(ans.sleep==='low')items.push(['0','최우선: 수면 7시간 확보','6시간 미만이면 어떤 강화제보다 수면 회복이 효과가 큽니다. 기상 시간 고정부터.']);
+  if(ans.ex==='0')items.push(['0','주 3회 30분 유산소','빠르게 걷기로 시작해도 충분합니다.']);
+  items=items.concat(g.items);
+  if(ans.risk==='mid')items.push(['+','크레아틴 고려','하루 3~5g. 특히 채식인이거나 수면이 부족할 때. 신장 질환자는 의사와 상담.']);
+  if(ans.risk==='explorer')items.push(['+','N=1 실험 설계','한 번에 하나만 바꾸고 2주 단위로 인지 테스트 점수를 기록해 비교하세요.']);
+  r.innerHTML=`<h3>${g.t}</h3><div class="sub">근거 수준이 높은 순서로 시작하세요.</div>`+items.map(i=>`<div class="ritem"><div class="ic">${i[0]}</div><div><b>${i[1]}</b><span>${i[2]}</span></div></div>`).join('');
+  // rack-focus the result in
+  if(!RM){r.style.transition='none';r.style.filter='blur(10px)';r.style.opacity='.3';requestAnimationFrame(()=>requestAnimationFrame(()=>{r.style.transition='filter 1.1s cubic-bezier(.65,0,.2,1),opacity 1.1s';r.style.filter='blur(0)';r.style.opacity='1'}))}
+}
+document.getElementById('sub').onsubmit=async e=>{e.preventDefault();const m=document.getElementById('msg');m.textContent='등록 중…';
+  try{await sendForm({'entry.703500680':'뉴스레터 구독 (메인)','entry.790786339':e.target.email.value});m.textContent='등록 완료. 첫 번째 브리핑을 곧 보내드릴게요.';e.target.reset()}catch(err){m.textContent='전송에 실패했어요. 잠시 후 다시 시도해 주세요.'}};
+
+/* ---------- HERO rack focus ---------- */
+const hero=document.getElementById('hero'),near=document.getElementById('near'),far=document.getElementById('far');
+let defocus=0; // 0 = background sharp, 1 = background fully defocused
+function rack(){
+  hero.classList.add('focused');
+  document.getElementById('hud-state').textContent='Focus locked';
+  const dist=document.getElementById('hud-dist'),t0=performance.now();
+  (function anim(t){const p=clamp((t-t0)/2200,0,1),e=1-Math.pow(1-p,3);defocus=e;dist.textContent=p<1?(12-11.2*e).toFixed(1)+' m':'0.8 m';if(p<1)requestAnimationFrame(anim)})(t0);
+}
+setTimeout(rack,RM?0:1300);
+hero.addEventListener('mousemove',e=>{
+  if(RM)return;const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;
+  near.style.transform=`translate(${x*-10}px,${y*-8}px)`;far.style.transform=`translate(${x*22}px,${y*16}px)`;
+});
+
+/* bokeh: sharp specks that bloom into soft discs when focus is pulled forward */
+const cv=document.getElementById('bokeh'),ctx=cv.getContext('2d');let W,H,B=[];
+function size(){const d=devicePixelRatio||1;W=cv.width=cv.offsetWidth*d;H=cv.height=cv.offsetHeight*d;
+  B=Array.from({length:38},()=>({x:Math.random()*W,y:Math.random()*H,r:(8+Math.random()*34)*d,a:.05+Math.random()*.12,g:Math.random()<.55,vx:(Math.random()-.5)*.12*d,vy:(-.05-Math.random()*.15)*d}))}
+size();addEventListener('resize',size);
+(function draw(){
+  ctx.clearRect(0,0,W,H);
+  for(const b of B){
+    b.x+=b.vx;b.y+=b.vy;if(b.y<-60)b.y=H+60;if(b.x<-60)b.x=W+60;if(b.x>W+60)b.x=-60;
+    const r=b.r*(.12+defocus*.88),a=b.a*(1.8-defocus*.9),col=b.g?'204,164,59':'229,229,229';
+    const gr=ctx.createRadialGradient(b.x,b.y,0,b.x,b.y,r);
+    gr.addColorStop(0,`rgba(${col},${a*.9})`);gr.addColorStop(.7,`rgba(${col},${a*.55})`);gr.addColorStop(.92,`rgba(${col},${a})`);gr.addColorStop(1,`rgba(${col},0)`);
+    ctx.fillStyle=gr;ctx.beginPath();ctx.arc(b.x,b.y,r,0,6.283);ctx.fill();
+  }
+  requestAnimationFrame(draw);
+})();
+
+/* ---------- INTERLUDE: noise words defocus, sentence comes into focus ---------- */
+const NOISE=['알림','피로','망각','잡념','불안','멀티태스킹','수면 부족','소음','미루기','무한 스크롤','번아웃','산만함','걱정','과부하'];
+const nz=document.getElementById('noise');
+const NW=NOISE.map((w,i)=>{
+  const s=document.createElement('span');s.textContent=w;
+  const ang=(i/NOISE.length)*Math.PI*2+Math.random()*.4,rad=24+Math.random()*20;
+  const o={el:s,x:50+Math.cos(ang)*rad*1.25,y:50+Math.sin(ang)*rad,z:.6+Math.random()*1.2,dx:Math.cos(ang),dy:Math.sin(ang)};
+  s.style.left=o.x+'%';s.style.top=o.y+'%';s.style.fontSize=(1.6+o.z*2.2)+'vw';nz.appendChild(s);return o;
+});
+const inter=document.getElementById('interlude'),l1=document.getElementById('l1'),l2=document.getElementById('l2'),frame=document.getElementById('frame'),fval=document.getElementById('fval'),fbar=document.getElementById('fbar');
+function interlude(){
+  const r=inter.getBoundingClientRect(),total=r.height-innerHeight,p=clamp(-r.top/total,0,1);
+  for(const n of NW){
+    const blur=RM?0:3+p*16*n.z,sc=1+p*.5*n.z,op=(1-p)*.55+.04;
+    n.el.style.filter=`blur(${blur}px)`;n.el.style.opacity=op;
+    n.el.style.transform=`translate(-50%,-50%) translate(${n.dx*p*14}vw,${n.dy*p*10}vh) scale(${sc})`;
+  }
+  const f1=clamp(p/.45,0,1),f2=clamp((p-.3)/.45,0,1);
+  l1.style.filter=`blur(${RM?0:(1-f1)*16}px)`;l1.style.opacity=.15+f1*.85;
+  l2.style.filter=`blur(${RM?0:(1-f2)*16}px)`;l2.style.opacity=.1+f2*.9;
+  const fp=clamp(p/.8,0,1);
+  const cw=document.getElementById('clear').getBoundingClientRect();
+  const padX=40+(1-fp)*innerWidth*.22,padY=30+(1-fp)*innerHeight*.18;
+  Object.assign(frame.style,{left:(cw.left-padX)+'px',top:(cw.top-padY)+'px',width:(cw.width+padX*2)+'px',height:(cw.height+padY*2)+'px',opacity:.35+fp*.65});
+  fval.textContent=Math.round(fp*100)+'%';fbar.style.width=fp*100+'%';
+}
+
+/* ---------- Depth of field across the page ---------- */
+const DOF=[...document.querySelectorAll('.dof')].map(el=>({el,head:el.matches('h2'),max:el.matches('h2')?7:el.matches('.lead')?0:1.2}));
+function dof(){
+  if(RM)return;const vh=innerHeight;
+  for(const d of DOF){
+    const r=d.el.getBoundingClientRect();if(r.bottom<-300||r.top>vh+300||!r.height)continue;
+    // sharp everywhere in the reading zone (top 12% to bottom 88% of the screen); focus pulls in only at the edges
+    const top=r.top+Math.min(r.height,160)/2;
+    const kIn=clamp((top-vh*.88)/(vh*.18),0,1);           // entering from below
+    const kOut=clamp((vh*.1-(r.top+r.height*.5))/(vh*.25),0,1); // leaving at top
+    const e=Math.max(kIn,kOut);
+    d.el.style.filter=(d.max&&e>.01)?`blur(${(e*d.max).toFixed(2)}px)`:'none';
+    d.el.style.opacity=(1-e*(d.head?.55:.35)).toFixed(3);
+  }
+}
+
+/* ---------- scroll loop ---------- */
+const nav=document.getElementById('nav'),root=document.documentElement;let ticking=false;
+function onScroll(){
+  const y=scrollY,vh=innerHeight;
+  root.style.setProperty('--lb',(clamp(1-y/(vh*.7),0,1)*vh*.09)+'px');
+  nav.classList.toggle('solid',y>vh*.9);
+  interlude();dof();ticking=false;
+}
+addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(onScroll)}},{passive:true});
+addEventListener('resize',onScroll);
+onScroll();
+</script>
+</body>
+</html>

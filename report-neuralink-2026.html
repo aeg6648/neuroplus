@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>뉴럴링크 2026 총정리 | NEURO+ 리포트 No.1</title>
+<meta name="description" content="이식 인원, 성능 기록, FDA 피벗 임상, 기업가치, 경쟁사까지. 숫자로 정리한 뉴럴링크의 2026년.">
+<meta property="og:title" content="뉴럴링크 2026 총정리 | NEURO+ 리포트 No.1">
+<meta property="og:description" content="이식 30명+, 커서 11.32bps, 언어 75wpm, FDA 피벗 임상 승인. 숫자로 본 뉴럴링크의 1년.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" rel="stylesheet">
+<style>
+:root{--ink:#0E131B;--jet:#242F40;--jet-d:#18202C;--graphite:#363636;--gold:#CCA43B;--ala:#E5E5E5;--white:#FFFFFF;--mute:rgba(229,229,229,.8);--mute2:rgba(229,229,229,.62);--line:rgba(229,229,229,.1);--serif:'Noto Serif KR',serif;--latin:'Cormorant Garamond',serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Pretendard',system-ui,sans-serif;background:var(--ink);color:var(--ala);line-height:1.9;word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+nav{position:fixed;top:0;left:0;right:0;z-index:20;background:rgba(14,19,27,.96);border-bottom:1px solid var(--line)}
+body{padding-top:64px}
+nav .in{max-width:1160px;margin:0 auto;padding:0 28px;height:64px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-family:var(--latin);font-size:21px;letter-spacing:.28em;font-weight:500;color:var(--white)}.logo span{color:var(--gold)}
+.back{font-size:14px;color:var(--mute)}.back:hover{color:var(--gold)}
+#bar{position:fixed;top:0;left:0;height:2px;background:var(--gold);width:0;z-index:30}
+
+header{padding:130px 28px 90px;text-align:center;background:radial-gradient(ellipse at 50% 0%,#1c2533 0%,var(--ink) 70%)}
+.eyebrow{font-size:12.5px;letter-spacing:.3em;color:var(--gold);text-transform:uppercase;font-weight:500}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(38px,6vw,76px);line-height:1.2;letter-spacing:-.03em;color:var(--white);margin:26px 0 22px;transition:filter 1.8s cubic-bezier(.65,0,.2,1),opacity 1.8s}
+h1 em{font-style:normal;color:var(--gold)}
+header:not(.on) h1{filter:blur(14px);opacity:.3}
+.meta{font-size:14.5px;color:var(--mute2)}
+.meta b{color:var(--ala);font-weight:500}
+
+.kpis{max-width:1000px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.kpi{background:var(--jet-d);padding:30px 26px}
+.kpi b{display:block;font-family:var(--latin);font-weight:500;font-size:48px;line-height:1;color:var(--white)}
+.kpi span{display:block;margin-top:12px;font-size:15px;color:var(--gold);font-weight:500}
+.kpi small{display:block;font-size:13.5px;color:var(--mute);margin-top:4px;line-height:1.6}
+
+article{max-width:760px;margin:0 auto;padding:90px 28px 40px;font-size:18px}
+.summary{border-left:1px solid var(--gold);padding:6px 0 6px 28px;margin-bottom:70px}
+.summary h3{font-size:13px;letter-spacing:.3em;color:var(--gold);font-weight:500;margin-bottom:12px}
+.summary li{margin:8px 0 8px 18px;color:var(--ala)}
+h2{font-family:var(--serif);font-weight:400;font-size:clamp(26px,3.4vw,36px);line-height:1.35;color:var(--white);margin:84px 0 24px;letter-spacing:-.02em}
+h2 .n{display:block;font-family:var(--latin);font-size:18px;color:var(--gold);letter-spacing:.2em;margin-bottom:6px}
+h3.sub{font-size:19px;font-weight:600;color:var(--white);margin:38px 0 10px}
+p{color:var(--mute);margin:0 0 20px}
+p b,li b{color:var(--white);font-weight:600}
+ul.dots{margin:0 0 22px 20px;color:var(--mute)}ul.dots li{margin:6px 0}
+sup a{color:var(--gold);font-size:12px;margin-left:2px}
+.tbl{width:100%;border-collapse:collapse;font-size:15.5px;margin:10px 0 26px}
+.tbl th{text-align:left;font-size:12px;letter-spacing:.18em;color:var(--mute2);font-weight:500;padding:0 12px 12px 0;border-bottom:1px solid var(--line)}
+.tbl td{padding:14px 12px 14px 0;border-bottom:1px solid var(--line);color:var(--mute);vertical-align:top;line-height:1.6}
+.tbl td:first-child{color:var(--white);font-weight:600}
+.note{font-size:15px;color:var(--mute2);background:rgba(36,47,64,.4);border:1px solid var(--line);padding:18px 22px;margin:8px 0 26px;line-height:1.75}
+.pull{font-family:var(--serif);font-weight:400;font-size:24px;line-height:1.6;color:var(--white);border-top:1px solid var(--gold);border-bottom:1px solid var(--line);padding:26px 0;margin:44px 0}
+.pull em{font-style:normal;color:var(--gold)}
+.watch{counter-reset:w;list-style:none;margin:10px 0 26px}
+.watch li{counter-increment:w;position:relative;padding:16px 0 16px 52px;border-bottom:1px solid var(--line);color:var(--mute)}
+.watch li::before{content:counter(w,decimal-leading-zero);position:absolute;left:0;top:12px;font-family:var(--latin);font-size:26px;color:var(--gold)}
+.watch li b{display:block;color:var(--white)}
+
+.cta{max-width:760px;margin:60px auto 0;padding:50px 40px;border:1px solid var(--gold);text-align:center;background:linear-gradient(180deg,rgba(204,164,59,.07),transparent)}
+.cta h3{font-family:var(--serif);font-weight:400;font-size:28px;color:var(--white);margin-bottom:8px}
+.cta p{font-size:16px;margin-bottom:0}
+.cta form{display:flex;max-width:460px;margin:28px auto 0;border-bottom:1px solid var(--gold)}
+.cta input{flex:1;padding:14px 4px;border:none;background:transparent;color:var(--white);font:inherit;font-size:16px;outline:none}
+.cta button{border:none;background:none;color:var(--gold);font:inherit;font-size:13px;letter-spacing:.12em;cursor:pointer;padding:0 6px}
+#msg{color:var(--gold);font-size:14.5px;margin-top:14px;min-height:20px}
+
+.refs{max-width:760px;margin:0 auto;padding:70px 28px 40px;font-size:14px;color:var(--mute2)}
+.refs h3{font-size:13px;letter-spacing:.3em;color:var(--gold);font-weight:500;margin-bottom:14px}
+.refs ol{margin-left:20px}.refs li{margin:6px 0;line-height:1.6}.refs a{color:var(--ala);border-bottom:1px solid var(--line)}.refs a:hover{color:var(--gold)}
+.disc{max-width:760px;margin:0 auto;padding:0 28px 80px;font-size:13.5px;color:var(--mute2);line-height:1.75}
+footer{border-top:1px solid var(--line);padding:40px 28px;text-align:center;font-size:13.5px;color:var(--mute2)}
+@media(max-width:760px){.kpis{grid-template-columns:1fr 1fr}.kpi b{font-size:38px}article{font-size:17px}.tbl{font-size:14px}}
+@media (prefers-reduced-motion: reduce){h1{transition:none}}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<nav><div class="in"><a href="index.html" class="logo">NEURO<span>+</span></a><a href="index.html#neuralink" class="back">← 메인으로</a></div></nav>
+
+<header id="hd">
+  <div class="eyebrow">NEURO+ Report No.1 · Neurotech Intelligence</div>
+  <h1>숫자로 본 <em>뉴럴링크</em>의 2026년</h1>
+  <div class="meta"><b>2026년 12월 8일 기준</b> · 읽는 시간 약 8분 · 출처 15개</div>
+</header>
+
+<div class="kpis">
+  <div class="kpi"><b>30+</b><span>누적 이식 참가자</span><small>1월 21명에서 증가 (회사 발표)</small></div>
+  <div class="kpi"><b>11.32</b><span>커서 bps 최고 기록</span><small>참가자 1명, 중앙값 약 10</small></div>
+  <div class="kpi"><b>75</b><span>언어 복원 wpm</span><small>단어 오류율 5.8%, 사용 첫 주</small></div>
+  <div class="kpi"><b>1st</b><span>미국 이식형 BCI 피벗 임상</span><small>2026.11.25 FDA 승인</small></div>
+</div>
+
+<article>
+  <div class="summary">
+    <h3>3줄 요약</h3>
+    <ul>
+      <li>뉴럴링크는 올해 <b>'실험'에서 '허가 직전 단계'</b>로 넘어갔습니다. 미국 최초의 이식형 BCI 피벗 임상 승인을 받았습니다.</li>
+      <li>성능은 커서 제어 <b>11.32bps</b>, 언어 복원 <b>분당 75단어</b>까지 올라왔지만, 모두 회사 자체 발표이고 동료 심사 논문은 아닙니다.</li>
+      <li>판매 허가, 시각 복원(Blindsight) 첫 이식, 건강인 대상 시술은 <b>아직 없습니다</b>. 2027년이 이 셋을 가르는 해가 될 가능성이 큽니다.</li>
+    </ul>
+  </div>
+
+  <h2><span class="n">01</span>참가자: 21명에서 30명 이상으로</h2>
+  <p>뉴럴링크는 2026년 1월 28일 기준 참가자를 <b>21명</b>이라고 밝혔고<sup><a href="#r3">[3]</a></sup>, 11월 피벗 임상 발표에서는 미국·캐나다·영국 초기 연구에서 <b>30명 이상</b>이 이식받았다고 했습니다<sup><a href="#r1">[1]</a></sup>. 팬 트래커인 Neura Pod은 11월 25일 기준 35명으로 집계합니다<sup><a href="#r3">[3]</a></sup>.</p>
+  <p>임상 등록부(ClinicalTrials.gov)에는 <b>4개국 7개 병원, 6개 이식 연구</b>가 올라 있고, 계획된 이식은 총 44건입니다<sup><a href="#r3">[3]</a></sup>.</p>
+  <table class="tbl">
+    <tr><th>연구</th><th>장소</th><th>계획 인원</th><th>내용</th></tr>
+    <tr><td>PRIME</td><td>미국 피닉스·마이애미</td><td>15</td><td>첫 연구. 2024.1.28 첫 이식</td></tr>
+    <tr><td>CONVOY</td><td>미국 피닉스</td><td>3</td><td>기존 참가자의 로봇팔 제어</td></tr>
+    <tr><td>CAN-PRIME</td><td>캐나다 토론토</td><td>6</td><td>캐나다 거주자, 영어 소통 필요</td></tr>
+    <tr><td>GB-PRIME</td><td>영국 런던·뉴캐슬</td><td>7</td><td>2025.7 시작</td></tr>
+    <tr><td>UAE-PRIME</td><td>아부다비</td><td>10</td><td>계획 인원 최다, 이식 보고는 아직 없음</td></tr>
+    <tr><td>VOICE</td><td>미국 댈러스</td><td>6</td><td>언어 복원. 현재 3명</td></tr>
+  </table>
+  <div class="note">한국 독자에게 중요한 점: 국가별 임상은 해당국 거주자를 기준으로 짜여 있습니다. 캐나다 연구는 캐나다 거주자와 영어 소통 능력을 요구합니다<sup><a href="#r4">[4]</a></sup>. 현재 한국 거주 환자가 바로 참여할 수 있는 뉴럴링크 임상은 사실상 없습니다.</div>
+
+  <h2><span class="n">02</span>성능: 커서에서 목소리로</h2>
+  <h3 class="sub">커서 제어 11.32bps</h3>
+  <p>10월 1일, 뉴럴링크는 참가자들이 2년간 쌓은 <b>5만 시간 이상의 뇌 신호</b>로 모델을 사전학습해 커서 제어 최고 기록 11.32bps를 세웠다고 발표했습니다. 첫 참가자 한 명이 기록한 데이터만 9,000시간이 넘습니다<sup><a href="#r5">[5]</a></sup>.</p>
+  <p>핵심은 속도보다 <b>보정(calibration) 부담</b>입니다. 뇌 신호는 시간이 지나면 변하기 때문에 사용자는 기존에 주당 평균 55분을 보정에 썼습니다<sup><a href="#r5">[5]</a></sup>. 사전학습 모델은 몇 주 동안 재보정 없이 작동했다고 합니다. 스마트폰처럼 '그냥 켜면 되는' 제품이 되려면 꼭 풀어야 하는 문제입니다.</p>
+  <h3 class="sub">언어 복원 분당 75단어</h3>
+  <p>10월 28일 북동부 ALS 컨소시엄 학회에서 VOICE 참가자 한 명이 <b>사용 첫 주에 분당 75단어, 단어 오류율 5.8%</b>(어휘 12만 5천 개)를 기록했다고 발표했습니다<sup><a href="#r6">[6]</a></sup>. 참고로 학계 연구팀의 동료 심사 결과는 2023년 분당 62·78단어, 2026년 약 2년간 가정 사용 평균 56단어입니다<sup><a href="#r7">[7]</a></sup>.</p>
+  <div class="pull">"아직은 <em>지능을 높이는 장치</em>가 아니라, 잃어버린 <em>출력 통로를 되찾는 장치</em>입니다."</div>
+
+  <h2><span class="n">03</span>규제: 피벗 임상은 '판매 허가'가 아니다</h2>
+  <p>11월 25일 FDA는 ALS 환자 대상 <b>LINK 피벗 임상</b>을 승인했습니다. 미국에서 이식형 BCI가 피벗 임상에 들어간 첫 사례입니다<sup><a href="#r1">[1]</a></sup>. 피벗 임상은 판매 허가 신청에 쓰일 본시험이지만, 이번 승인은 <b>시험 진행 허가일 뿐 판매 허가가 아닙니다</b>. 목표 인원과 기간, 참여 병원은 공개되지 않았습니다<sup><a href="#r8">[8]</a></sup>.</p>
+  <ul class="dots">
+    <li><b>혁신의료기기 지정:</b> Blindsight(2024.9), 언어 복원(2025.5). 심사 속도를 높여주는 제도일 뿐 승인은 아닙니다<sup><a href="#r9">[9]</a></sup>.</li>
+    <li><b>Blindsight:</b> 머스크는 10월 29일 "공학적으로 준비됐고 규제 승인만 기다린다"고 했고<sup><a href="#r3">[3]</a></sup>, 12월 3일에는 첫 이식이 "곧" 이뤄진다고 했습니다<sup><a href="#r10">[10]</a></sup>. 그러나 등록된 시각 임상은 아직 없습니다<sup><a href="#r11">[11]</a></sup>.</li>
+    <li><b>규제 인력 보강:</b> 전 FDA 신경기기 부서 책임자 데이비드 맥멀런이 2025년 12월 합류해 의료 부문을 맡고 있습니다<sup><a href="#r9">[9]</a></sup>.</li>
+  </ul>
+
+  <h2><span class="n">04</span>돈: 공식 $9B, 장외 최대 $56B</h2>
+  <p>마지막 공식 투자는 2025년 6월 <b>시리즈 E $6.5억</b>으로, 투자 전 기업가치 약 $90억이었습니다<sup><a href="#r12">[12]</a></sup>. 이후 공식 라운드는 없지만 장외 거래가는 크게 뛰었습니다. 7월에는 $290억~$420억 범위의 거래가 보도됐고, 10월 나스닥 사설시장 주가 기준으로는 약 $560억으로 추정됩니다<sup><a href="#r12">[12]</a></sup>. 내부 문서 기준 2031년 매출 약 $10억 목표가 보도되기도 했습니다<sup><a href="#r9">[9]</a></sup>.</p>
+  <div class="note">장외 가격은 소수 거래로 형성되고 회사가 공식 확인한 가치가 아닙니다. 뉴럴링크는 비상장이라 일반 투자자가 직접 투자할 경로가 제한적입니다. 이 리포트는 투자 권유가 아닙니다.</div>
+
+  <h2><span class="n">05</span>경쟁: 혼자 달리는 경주가 아니다</h2>
+  <table class="tbl">
+    <tr><th>회사</th><th>방식</th><th>2026년 상황</th></tr>
+    <tr><td>Synchron</td><td>혈관으로 삽입 (개두술 없음)</td><td>2세대 기기 리드 성능 문제로 11월 임상 등록 자발적 중단<sup><a href="#r13">[13]</a></sup>. 시리즈 D $2억 유치<sup><a href="#r14">[14]</a></sup></td></tr>
+    <tr><td>Paradromics</td><td>피질 관통형, 421전극, 완전 무선</td><td>6월 첫 장기 이식, 9월 실시간 음성 해독. 10월 FDA가 '현장 4시간 거리' 거주 제한을 풀어 미국 전역 모집<sup><a href="#r15">[15]</a></sup></td></tr>
+    <tr><td>Precision Neuroscience</td><td>뇌 표면 박막</td><td>최대 30일 임시 사용 510(k) 허가. 시리즈 D $2.5억<sup><a href="#r14">[14]</a></sup></td></tr>
+  </table>
+  <p>정리하면, <b>임상 규모와 데이터량은 뉴럴링크가 앞서고</b>, 수술 부담(싱크론)과 언어 대역폭(패러드로믹스)에서 각자 다른 길을 걷고 있습니다. 2026년 11월 기준 만성 이식형 BCI로 판매 허가를 받은 회사는 한 곳도 없습니다<sup><a href="#r7">[7]</a></sup>.</p>
+
+  <h2><span class="n">06</span>2027년에 볼 다섯 가지</h2>
+  <ol class="watch">
+    <li><b>첫 안전성 데이터</b>PRIME(2026.6)과 UAE-PRIME(2026.11)의 1차 완료 예정일이 지났습니다. 국가별 안전성 보고는 2027년에 나올 가능성이 큽니다<sup><a href="#r3">[3]</a></sup>.</li>
+    <li><b>LINK 피벗 임상의 규모와 속도</b>몇 명을, 몇 곳에서, 얼마나 빨리 모집하느냐가 판매 허가 시점을 결정합니다.</li>
+    <li><b>Blindsight 첫 인체 이식</b>"곧"이 실제 등록 임상과 첫 환자로 이어지는지.</li>
+    <li><b>전극 1,000개 → 3,000개</b>회사는 1월 업데이트에서 전극 수를 늘리겠다고 밝혔습니다<sup><a href="#r16">[16]</a></sup>. 해상도가 오르면 언어·운동 해독 성능이 다시 뛸 수 있습니다.</li>
+    <li><b>경쟁사 회복 여부</b>싱크론의 임상 재개, 패러드로믹스의 첫 정량 성능 공개.</li>
+  </ol>
+
+  <h2><span class="n">07</span>한국에서 이 뉴스를 읽는 법</h2>
+  <p>첫째, 환자와 가족에게 뉴럴링크는 아직 <b>'갈 수 있는 병원'이 아니라 '지켜볼 기술'</b>입니다. 임상은 거주국 기준이고 무료이며, 돈을 내고 자리를 사는 구조가 아닙니다. 둘째, 국내 도입은 미국 판매 허가 이후 식약처 허가가 필요하므로 몇 년 단위의 이야기입니다. 셋째, 건강한 사람의 '인지 강화'는 회사의 장기 목표일 뿐 현재 어떤 임상도 다루지 않습니다.</p>
+  <p>NEURO+는 이 간극, 즉 <b>헤드라인과 실제 근거 사이의 거리</b>를 매달 숫자로 업데이트합니다.</p>
+</article>
+
+<div class="cta">
+  <h3>다음 리포트를 메일로 받기</h3>
+  <p>BCI·인지 강화 연구를 근거 수준과 함께, 매주 한 번.</p>
+  <form id="sub"><input type="email" name="email" placeholder="이메일 주소" required><button type="submit">SUBSCRIBE →</button></form>
+  <div id="msg"></div>
+</div>
+
+<section class="refs">
+  <h3>SOURCES</h3>
+  <ol>
+    <li id="r1"><a href="https://neuralink.com/updates/neuralink-receives-fda-approval-to-launch-link-pivotal-study" target="_blank">Neuralink — LINK Pivotal Study FDA 승인 (2026.11.25)</a></li>
+    <li id="r2"><a href="https://neuralink.com/trials/device-control" target="_blank">Neuralink — Telepathy 임상 안내</a></li>
+    <li id="r3"><a href="https://www.neurapod.com/blog/neuralink-clinical-trials-6-studies-44-planned-implants" target="_blank">Neura Pod — 6 Studies, 44 Planned Implants (2026.11)</a></li>
+    <li id="r4"><a href="https://www.neurapod.com/blog/neuralink-canada-can-prime-trial-patients" target="_blank">Neura Pod — CAN-PRIME 참가 조건 (2026.12)</a></li>
+    <li id="r5"><a href="https://neuralink.com/updates/pretraining-on-50000-hours/" target="_blank">Neuralink — Pretraining on 50,000 Hours (2026.10.1)</a></li>
+    <li id="r6"><a href="https://www.neurofounders.co/articles/neuralink-shares-speech-decoding-data-in-voice-trial" target="_blank">Neurofounders — VOICE 75 WPM (2026.11)</a></li>
+    <li id="r7"><a href="https://neurogenesys.ai/topics/bci-companies" target="_blank">NeuroGenesys — BCI Companies Compared (2026.11)</a></li>
+    <li id="r8"><a href="https://www.mobihealthnews.com/news/neuralink-receives-fda-approval-launch-pivotal-brain-implant-trial-als" target="_blank">MobiHealthNews — 피벗 임상 승인 보도 (2026.11)</a></li>
+    <li id="r9"><a href="https://olympusservices.net/briefs/neuralink/" target="_blank">Olympus — Neuralink Brief (2026.10)</a></li>
+    <li id="r10"><a href="https://www.infobae.com/tecno/2026/12/03/elon-musk-confirma-que-pronto-llegara-el-chip-cerebral-de-neuralink-para-ayudar-a-personas-ciegas" target="_blank">Infobae — Blindsight "곧" (2026.12.3)</a></li>
+    <li id="r11"><a href="https://drug-dev.com/neuralinks-blindsight-vision-implant-faces-questions-over-clinical-readiness-and-human-trials" target="_blank">Drug Dev — Blindsight 임상 준비 상태 (2026.11)</a></li>
+    <li id="r12"><a href="https://www.neurapod.com/neuralink-valuation" target="_blank">Neura Pod — Neuralink Valuation 2026</a></li>
+    <li id="r13"><a href="https://www.wired.com/story/synchron-pauses-trials-of-its-brain-implant-due-to-performance-issues/" target="_blank">WIRED — Synchron 임상 중단 (2026.11.12)</a></li>
+    <li id="r14"><a href="https://www.insidedeeptech.com/neuralink-vs-synchron-vs-precision-neuroscience-bci-full-guide/" target="_blank">Inside Deep Tech — Neuralink vs Synchron vs Precision (2026.11)</a></li>
+    <li id="r15"><a href="https://paradromics.com/news/paradromics-receives-fda-approval-to-expand-connexus-brain-computer-interface-clinical-study-recruitment-nationwide" target="_blank">Paradromics — Connect-One 전국 모집 (2026.10.26)</a></li>
+    <li id="r16"><a href="https://neurogenesys.ai/tools/bci-company-comparison" target="_blank">NeuroGenesys — BCI Company Comparison</a></li>
+  </ol>
+</section>
+<p class="disc">본 리포트는 공개 자료를 정리한 정보 제공용 콘텐츠이며 의학적 조언이나 투자 권유가 아닙니다. 회사 발표 수치는 동료 심사를 거치지 않은 경우가 있습니다. NEURO+는 Neuralink 및 어떤 BCI 기업과도 제휴 관계가 없습니다.</p>
+<footer>© 2026 NEURO+ · <a href="index.html">neuroplus</a></footer>
+
+<script>
+const FORM='https://docs.google.com/forms/d/e/1FAIpQLSe-QmXuJtL6jZC4PHdimGYY_B-xLTwgtfBZsLiBBbbe9lxMdg/formResponse';
+function sendForm(fields){const b=new URLSearchParams();for(const[k,v]of Object.entries(fields))b.append(k,v||'');return fetch(FORM,{method:'POST',mode:'no-cors',body:b})}
+document.getElementById('sub').onsubmit=async e=>{e.preventDefault();const m=document.getElementById('msg');m.textContent='등록 중…';
+  try{await sendForm({'entry.703500680':'뉴스레터 구독 (리포트 No.1)','entry.790786339':e.target.email.value});m.textContent='등록 완료. 다음 리포트를 보내드릴게요.';e.target.reset()}catch(err){m.textContent='전송에 실패했어요. 잠시 후 다시 시도해 주세요.'}};
+setTimeout(()=>document.getElementById('hd').classList.add('on'),400);
+addEventListener('scroll',()=>{const h=document.documentElement;document.getElementById('bar').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+</script>
+</body>
+</html>
